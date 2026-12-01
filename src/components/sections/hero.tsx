@@ -51,7 +51,7 @@ export const HeroSection = () => {
             Email me
           </Link>
           <Link
-            href="https://drive.google.com/file/d/13z0pubEaiH5lGhkQ4l-jWN6sU6tjNeeD/view?usp=sharing"
+            href="https://drive.google.com/file/d/1vX5IbMix-zyaR9x7MAVq5U6mYMeQuLFP/view?usp=sharing"
             target="_blank"
             className="px-2 py-1 shadow-sm border border-[#212529] rounded-lg flex items-center gap-2"
           >
