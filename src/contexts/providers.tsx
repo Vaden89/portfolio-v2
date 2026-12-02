@@ -1,20 +1,20 @@
 "use client";
-import { TransitionRouter } from "next-transition-router";
+import { MotionConfig } from "motion/react";
 import { LenisProvider } from "~/components/providers/lenis";
 import { ThemeProvider } from "~/components/providers/theme-provider";
 
 export default function Providers({ children }: { children: React.ReactNode }) {
   return (
-    <TransitionRouter auto>
-      <ThemeProvider
-        attribute="class"
-        defaultTheme="dark"
-        disableTransitionOnChange
-      >
+    <ThemeProvider
+      attribute="class"
+      defaultTheme="dark"
+      disableTransitionOnChange
+    >
+      <MotionConfig reducedMotion="user">
         <LenisProvider>
           <div className="mt-20">{children}</div>
         </LenisProvider>
-      </ThemeProvider>
-    </TransitionRouter>
+      </MotionConfig>
+    </ThemeProvider>
   );
 }
