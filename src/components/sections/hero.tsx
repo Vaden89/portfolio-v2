@@ -1,40 +1,66 @@
 import Link from "next/link";
 import { File, Mail } from "lucide-react";
-import { HeaderPattern } from "../common/header-pattern";
-import { LettersPullUp } from "../common/split-text";
+import { HeroHighlight } from "../common/hero-highlight";
+import { SolarSystem } from "../planets";
 
 export const HeroSection = () => {
-  const words = ["Software Engineer", "Always Learning"];
-
   return (
-    <section className="text-sm font-montserrat flex sm:text-[13px] flex-col gap-4">
-      <HeaderPattern />
-      <span>Hey there! I&apos;m</span>
+    <section className="relative isolate h-[80vh] text-sm flex justify-end sm:text-[13px] flex-col gap-4">
+      <SolarSystem className="absolute -z-10 -top-20 bottom-0 left-1/2 w-screen -translate-x-1/2" />
+      <span>Hallo! I&apos;m</span>
       <div>
         <h1 className="font-bitcount text-8xl leading-[60%]">Isaac</h1>
-        <LettersPullUp words={words} />
       </div>
 
-      <p className="leading-[150%]">
-        I build software that solves real problems and holds up in production.
-        My focus is on creating{" "}
-        <span className="font-medium">Reliable Systems</span>, thoughtful{" "}
-        <span className="font-medium">User Experiences </span>, and products
-        that feel fast, intuitive, and well-crafted. I care about the small
-        details as much as the larger{" "}
-        <span className="font-medium">Architecture</span> — because good
-        software lives in both.
-      </p>
-
-      <p>
-        Most of my work revolves around turning{" "}
-        <span className="font-medium">Complex Ideas</span> into working
-        products. From internal tools and operational dashboards to full
-        platforms used by real users, I enjoy taking things from concept to
-        something people depend on everyday. I approach software with a strong
-        sense of <span className="font-medium">Ownership</span>, balancing
-        speed, quality, and long-term maintainability.
-      </p>
+      <div>
+        I am a software engineer at{" "}
+        <HeroHighlight
+          org="Akawopay"
+          header="Software Engineer"
+          site="https://akawopay.com"
+          logo="/icons/work/akawopay.png"
+          description="Petty credit and Loan repayment engine"
+        >
+          Akawopay
+        </HeroHighlight>
+        , obsessed with how complex systems tick and focused on building the
+        infrastructure that powers what's next.
+      </div>
+      <div>
+        Currently shipping loan and credit risk infrastructure by day, and
+        building{" "}
+        <HeroHighlight
+          org="Prism"
+          header="Chief Software Engineer"
+          description="AI powered ticket management system, allowing ai agents to provide more insight into how a change affects code"
+          site="https://prisim-ten.vercel.app"
+          logo="/icons/personal/prism-logo.svg"
+        >
+          Prism
+        </HeroHighlight>{" "}
+        and{" "}
+        <HeroHighlight
+          header="Founder"
+          org="Buymeayard"
+          site="https://buymeayard.com"
+          description="A financial support platform, allowing creators and influencers to receive financial support for their work to their local accounts"
+          logo="/icons/personal/buymeayard-logo.png"
+        >
+          Buymeayard
+        </HeroHighlight>{" "}
+        by night. Off-screen, you'll find me playing semi-pro table tennis,
+        exploring AI, taking photos, or mentoring at{" "}
+        <HeroHighlight
+          header="Mentor"
+          org="HNG Tech"
+          site="https://hng.tech"
+          description="A financial support platform, allowing creators and influencers to receive financial support for their work to their local accounts"
+          logo="/icons/work/hng.png"
+        >
+          HNG
+        </HeroHighlight>
+        .
+      </div>
 
       <div className="flex flex-col sm:flex-row sm:items-center gap-2">
         <Link href="#">
