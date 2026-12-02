@@ -1,7 +1,6 @@
-import { CornerDownRight } from "lucide-react";
+import Image from "next/image";
 import { work } from "~/data/work";
 import { ViewMoreLink } from "../common/view-more-link";
-import Image from "next/image";
 
 export const WorkSection = () => {
   const highlightedWork = [...work].splice(0, 4);
@@ -12,7 +11,7 @@ export const WorkSection = () => {
         <h2 className="font-bitcount text-3xl">Work</h2>
         <ViewMoreLink link="/work" />
       </div>
-      <div className="flex flex-col gap-4 mt-4">
+      <div className="flex flex-col mt-2">
         {highlightedWork.map((item, index) => {
           return <WorkItem key={index} {...item} />;
         })}
@@ -35,35 +34,30 @@ const WorkItem = ({
   role: string;
 }) => {
   return (
-    <div className="w-full flex flex-col text-sm">
-      <div className="flex items-center gap-2">
-        <div className="w-8 h-8 rounded-md bg-none dark:bg-[#101113] border border-[#343a40/20] font-semibold flex items-center text-xs justify-center">
-          {image ? (
-            <Image
-              src={image}
-              alt={employer}
-              width={16}
-              height={16}
-              className="w-4 h-4"
-            />
-          ) : (
-            <span>{employer.charAt(0).toUpperCase()}</span>
-          )}
-        </div>
-        <span className="font-medium text-sm">{employer}</span>
-        {endDate === "Present" && (
-          <div className="flex items-center gap-2 text-xs">
-            <span className="w-2 h-2 bg-emerald-500 rounded-full" />
-            <span>Now</span>
+    <div className="w-full flex flex-col text-sm border-t border-secondary py-2">
+      <div className="flex items-center gap-4 justify-between">
+        <div className="flex items-center gap-2 text-sm">
+          <div className="w-8 h-8 hidden rounded-md bg-none dark:bg-[#101113] border border-[#343a40/20] font-semibold sm:flex items-center text-xs justify-center">
+            {image ? (
+              <Image
+                src={image}
+                alt={employer}
+                width={16}
+                height={16}
+                className="w-4 h-4"
+              />
+            ) : (
+              <span>{employer.charAt(0).toUpperCase()}</span>
+            )}
           </div>
-        )}
-      </div>
-      <div className="flex gap-2 items-center">
-        <CornerDownRight color="#343a40" className="ml-3 mt-1" />
-        <div className="flex mt-2 gap-4 sm:gap-8 text-primary-gray">
-          <span className="text-[13px]">{startDate}</span>
-          <span className="text-[13px]">{role}</span>
+          <div className="flex items-center gap-1">
+            <span className="font-medium">{employer}</span>·
+            <span className="text-[#8d8b86]">{role}</span>
+          </div>
         </div>
+        <span className="text-xs">
+          {startDate.split(" ")[1]} - {endDate.split(" ")[1] ?? endDate}
+        </span>
       </div>
     </div>
   );
