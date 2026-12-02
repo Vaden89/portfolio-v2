@@ -4,7 +4,6 @@ import Image from "next/image";
 import { useState } from "react";
 import { ThemeToggle } from "./theme-toggle";
 import { AnimatePresence, motion, Transition } from "motion/react";
-import { useTheme } from "next-themes";
 
 const routes = [
   { path: "/", name: "Home" },
@@ -15,13 +14,12 @@ const routes = [
 ];
 
 export const Navbar = () => {
-  const { theme } = useTheme();
   const [isMobileNavOpen, setIsMobileNavOpen] = useState(false);
 
   return (
     <motion.nav
       animate={{ height: "auto" }}
-      className="fixed top-4 right-6 left-6 z-45 box-border border border-primary-dark-gray px-4 bg-background flex flex-col overflow-hidden max-w-[45rem] mx-auto rounded-xl"
+      className="fixed top-4 right-6 left-6 z-45 box-border border border-primary-dark-gray px-4 bg-background/70 backdrop-blur-md flex flex-col overflow-hidden max-w-[40rem] mx-auto rounded-xl"
     >
       <div className="w-full flex items-center justify-between py-3">
         <Image
