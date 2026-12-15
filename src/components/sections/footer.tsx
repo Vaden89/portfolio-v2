@@ -3,10 +3,10 @@ import Link from "next/link";
 
 export const Footer = () => {
   return (
-    <footer className="w-full flex flex-col pb-5 font-montserrat -mt-5 sm:-mt-0">
+    <footer className="w-full flex flex-col pb-5 -mt-5 sm:-mt-0">
       <div className="h-[30vh] flex flex-col gap-3 items-center justify-center text-center">
         <Quote />
-        <span className="font-semibold text-xl">
+        <span className="font-semibold font-montserrat text-xl">
           &quot;My Magic Is Never Giving Up&quot;
         </span>
         <div className="flex items-center gap-2">
