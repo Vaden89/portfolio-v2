@@ -1,10 +1,16 @@
 "use client";
-import Link from "next/link";
 import Image from "next/image";
-import { useState } from "react";
+import { useEffect, useId, useRef } from "react";
 import { ArrowUpRight } from "lucide-react";
-import { useRouter } from "next/navigation";
-import { AnimatePresence, motion } from "motion/react";
+
+type HeroHighlightProps = {
+  children: React.ReactNode;
+  header?: string;
+  description?: string;
+  site: string;
+  org?: string;
+  logo?: string;
+};
 
 export function HeroHighlight({
   children,
@@ -13,54 +19,70 @@ export function HeroHighlight({
   site,
   org,
   logo,
-}: {
-  children: React.ReactNode;
-  header?: string;
-  description?: string;
-  site: string;
-  org?: string;
-  logo?: string;
-}) {
-  const router = useRouter();
-  const [isOpen, setIsOpen] = useState(false);
+}: HeroHighlightProps) {
+  const id = `hl-${useId().replace(/[^\w-]/g, "")}`;
+  const popoverRef = useRef<HTMLSpanElement>(null);
+  const timer = useRef<number | undefined>(undefined);
+
+  useEffect(() => () => window.clearTimeout(timer.current), []);
+
+  const hoverTo = (open: boolean) => (e: React.PointerEvent) => {
+    if (e.pointerType !== "mouse") return;
+    window.clearTimeout(timer.current);
+    timer.current = window.setTimeout(
+      () => {
+        const el = popoverRef.current;
+        if (!el || el.matches(":popover-open") === open) return;
+        if (open) el.showPopover();
+        else el.hidePopover();
+      },
+      open ? 80 : 150,
+    );
+  };
 
   return (
-    <div
-      onMouseOver={() => setIsOpen(true)}
-      onMouseOut={() => setIsOpen(false)}
-      className="relative inline-flex cursor-pointer"
+    <span
+      onPointerEnter={hoverTo(true)}
+      onPointerLeave={hoverTo(false)}
+      style={{ "--hl-anchor": `--${id}` } as React.CSSProperties}
     >
-      <span
-        onClick={() => setIsOpen(!isOpen)}
-
-        className="underline underline-offset-3"
+      <button
+        type="button"
+        popoverTarget={id}
+        popoverTargetAction="show"
+        className="hl-trigger cursor-pointer underline underline-offset-3"
       >
         {children}
+      </button>
+
+      <span
+        ref={popoverRef}
+        id={id}
+        popover="auto"
+        className="hl-card w-max max-w-64 rounded-lg border border-border bg-background text-xs text-foreground shadow"
+      >
+        <a
+          href={site}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="flex flex-col gap-2 p-3"
+        >
+          <span className="flex items-center gap-2">
+            {logo && <Image src={logo} alt="" width={12} height={12} />}
+            {org}
+          </span>
+          {header && <span>{header}</span>}
+          {description && (
+            <span className="block text-[11px] text-primary-gray">
+              {description}
+            </span>
+          )}
+          <span className="flex w-full items-center justify-between border-t-[0.5px] border-border pt-1 text-primary-gray">
+            open site
+            <ArrowUpRight size={12} aria-hidden />
+          </span>
+        </a>
       </span>
-      <AnimatePresence>
-        {isOpen && (
-          <motion.div
-            onClick={() => router.push(site)}
-            animate={{ opacity: 1, scale: 1 }}
-            initial={{ opacity: 0, scale: 0.5 }}
-            transition={{ duration: 0.18, ease: "easeOut" }}
-            className="text-xs absolute bottom-5 left-1/2 p-3 w-max max-w-64 shrink-0 flex flex-col gap-2 bg-background rounded-lg border border-border shadow backdrop-blur-lg origin-bottom-left"
-          >
-            <div className="flex items-center gap-2">
-              {logo && <Image src={logo} alt={"org"} width={12} height={12} />}
-              {org}
-            </div>
-            <span>{header}</span>
-            <p className="text-[11px] text-primary-gray">{description}</p>
-            <div className="w-full text-primary-gray border-t-[0.5px] border-border pt-1 flex items-center justify-between">
-              <span>open site</span>
-              <Link href={site} target="_blank" className="text-[13px]">
-                <ArrowUpRight size={12} />
-              </Link>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </div>
+    </span>
   );
 }

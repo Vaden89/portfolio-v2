@@ -159,3 +159,57 @@ button {
         opacity: 0.3;
     }
 }
+
+.hl-trigger {
+    anchor-name: var(--hl-anchor);
+}
+
+.hl-card {
+    inset: auto;
+    margin: 0;
+    padding: 0;
+
+    position-anchor: var(--hl-anchor);
+    position-area: top span-right;
+    margin-block-end: 6px;
+    position-try-fallbacks:
+        flip-inline,
+        flip-block,
+        flip-block flip-inline;
+
+    opacity: 0;
+    scale: 0.96;
+    transform-origin: bottom left;
+    transition:
+        opacity 0.15s ease-out,
+        scale 0.15s ease-out,
+        overlay 0.15s allow-discrete,
+        display 0.15s allow-discrete;
+}
+
+.hl-card:popover-open {
+    opacity: 1;
+    scale: 1;
+}
+
+@starting-style {
+    .hl-card:popover-open {
+        opacity: 0;
+        scale: 0.96;
+    }
+}
+
+@supports not (anchor-name: --a) {
+    .hl-card {
+        inset: auto 1rem 1rem 1rem;
+        width: auto;
+        max-width: none;
+        transform-origin: bottom center;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hl-card {
+        transition: none;
+    }
+}
