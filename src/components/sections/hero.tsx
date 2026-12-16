@@ -6,7 +6,7 @@ import { SolarSystem } from "../planets";
 export const HeroSection = () => {
   return (
     <section className="relative isolate h-[80vh] text-sm flex justify-end sm:text-[13px] flex-col gap-4">
-      <SolarSystem className="absolute -z-10 -top-20 bottom-0 left-1/2 w-screen -translate-x-1/2" />
+      <SolarSystem className="absolute -z-10 -top-20 bottom-0 left-1/2 w-dvw -translate-x-1/2" />
       <span>Hallo! I&apos;m</span>
       <div>
         <h1 className="font-bitcount text-8xl leading-[60%]">Isaac</h1>
@@ -54,7 +54,7 @@ export const HeroSection = () => {
           header="Mentor"
           org="HNG Tech"
           site="https://hng.tech"
-          description="A financial support platform, allowing creators and influencers to receive financial support for their work to their local accounts"
+          description="A talent accelerator program allowing early stage african tech enthusiasts to grow their careers"
           logo="/icons/work/hng.png"
         >
           HNG
