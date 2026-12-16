@@ -1,6 +1,5 @@
 "use client";
 import { MotionConfig } from "motion/react";
-import { LenisProvider } from "~/components/providers/lenis";
 import { ThemeProvider } from "~/components/providers/theme-provider";
 
 export default function Providers({ children }: { children: React.ReactNode }) {
@@ -11,9 +10,7 @@ export default function Providers({ children }: { children: React.ReactNode }) {
       disableTransitionOnChange
     >
       <MotionConfig reducedMotion="user">
-        <LenisProvider>
-          <div className="mt-20">{children}</div>
-        </LenisProvider>
+        <div className="mt-20">{children}</div>
       </MotionConfig>
     </ThemeProvider>
   );
