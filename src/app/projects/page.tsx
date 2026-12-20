@@ -20,7 +20,7 @@ export default function ProjectsPage() {
               image={project.image}
               github_url={project.github}
               category={project.category}
-              live_url={project.live_link}
+              live_url={project.link}
               description={project.description}
               technologies={project.technologies}
             />
