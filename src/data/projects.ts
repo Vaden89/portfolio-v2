@@ -1,5 +1,23 @@
 export const projects = [
   {
+    name: "Buy me a yard",
+    description:
+      "Buy Me a Yard is a creator-support platform designed for African creators and their supporters. It enables supporters to quickly and easily contribute through symbolic “yards” of culturally relevant materials, with each yard representing a monetary value.",
+    category: "Project",
+    technologies: [
+      "Next.js",
+      "Typescript",
+      "Nest.js",
+      "PostHog",
+      "PostgreSQL",
+      "Monorepo",
+      "Bachs",
+    ],
+    image: "/images/buymeayard.png",
+    link: "https://buymeayard.com",
+    github: "",
+  },
+  {
     name: "Prism",
     description:
       "Prisim is a task and ticket management platform that helps teams turn requests into clear, actionable work using ai agents to gain understanding of a codebase.",
@@ -14,10 +32,9 @@ export const projects = [
       "RAG",
       "ai-sdk",
     ],
-    link: "https://prisim-ten.vercel.app/",
     image: "/images/prism.png",
+    link: "https://prisim-ten.vercel.app/",
     github: "https://github.com/Vaden89/prisim",
-    live_link: "https://prisim-ten.vercel.app/",
   },
   {
     name: "Reswork",
@@ -28,7 +45,6 @@ export const projects = [
     link: "https://reswork.vercel.app/",
     image: "/images/reswork.png",
     github: "https://github.com/vaden89/reswork",
-    live_link: "https://reswork.vercel.app/",
   },
   {
     name: "Luminary",
@@ -43,10 +59,9 @@ export const projects = [
       "DrizzleORM",
       "Turborepo",
     ],
-    link: "https://luminary-for-women.vercel.app/",
     image: "/images/luminary.png",
+    link: "https://luminary-for-women.vercel.app/",
     github: "https://github.com/Tabi-Project/Luminary",
-    live_link: "https://luminary-for-women.vercel.app/",
   },
   {
     name: "Zedu Chat",
@@ -62,10 +77,9 @@ export const projects = [
       "Postgres",
       "TypeORM",
     ],
-    link: "https://zedu.chat/",
-    image: "/images/zedu.png",
     github: "",
-    live_link: "https://zedu.chat/",
+    image: "/images/zedu.png",
+    link: "https://zedu.chat/",
   },
   {
     name: "Anli",
@@ -80,21 +94,8 @@ export const projects = [
       "Postgres",
       "TypeORM",
     ],
-    link: "https://weareanli.com/",
-    image: "/images/anli.png",
     github: "",
-    live_link: "https://weareanli.com/",
+    image: "/images/anli.png",
+    link: "https://weareanli.com/",
   },
-
-  // {
-  //   name: "Damilare Media",
-  //   description:
-  //     "A portfolio website, for a media house, seo optimized including a gallery to display their works",
-  //   category: "Freelance",
-  //   technologies: ["Next.js", "TypeScript", "Sentry", "SEO", "GASP"],
-  //   link: "https://luminary.vercel.app/",
-  //   image: "/images/damilare-media.png",
-  //   github: "",
-  //   live_link: "https://damilare-media.vercel.app/",
-  // },
 ];
