@@ -130,14 +130,13 @@ const ProjectPill = ({
               exit={{ opacity: 0 }}
               transition={{ duration: 0.3, ease: [0.39, 0.575, 0.565, 1] }}
               style={{ x, y }}
-              className="pointer-events-none fixed top-0 left-0 z-50 overflow-hidden rounded"
+              className="pointer-events-none h-[150px] w-[250px] fixed top-0 left-0 z-50 overflow-hidden rounded"
             >
               <Image
                 src={image}
                 alt={name}
-                className="h-[150px] w-[250px] object-cover object-top"
-                width={250}
-                height={150}
+                fill
+                className="object-cover object-top"
               />
             </motion.div>
           )}
