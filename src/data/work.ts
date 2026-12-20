@@ -17,10 +17,15 @@ export const work = [
     startDate: "May 2026",
     endDate: "Present",
     description: [
-      `Built and maintained full-stack features for a Buy Now, Pay Later platform, supporting customer onboarding, merchant workflows, and repayment experiences.`,
-      `Developed responsive frontend interfaces with React, Next.js, and TypeScript, focusing on clean user flows for checkout, account management, and transaction tracking.`,
-      `Implemented backend APIs and database workflows using Nest.js and PostgreSQL to support payment records, user data, and platform operations.`,
-      `Worked on integrations with financial service providers and internal tools to help streamline payment processing, verification, and reporting workflows.`,
+      `Developed an alternative loan repayment infrastructure that routed offline user payments and enabled support teams to
+      reconcile transactions through the admin dashboard, expanding repayment options for users unable to pay via direct Mono
+      transfer.`,
+      `Rebuilt the bank-linking flow to let users select their bank upfront before Mono integration, preventing unsupported-bank
+      link attempts and improving onboarding reliability.`,
+      `Re-engineered AkawoScore, a real-time credit-risk scoring engine that assessed creditworthiness from loan history and bank
+      transaction data, improving the credit score accuracy and reducing default rates by 20%.`,
+      `Led development of an account-linked WhatsApp bot enabling users to view account details, pay merchants, and generate
+      payment links via the WhatsApp channel, increasing sales by 20% among less-tech savy merchants.`,
     ],
     technologies: [
       "React",
